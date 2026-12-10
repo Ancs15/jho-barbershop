@@ -1,12 +1,15 @@
 <?php
 
 namespace App\Models;
+// chamar HasApiTokens
+use Laravel\Sanctum\HasApiTokens;
+// chamar Authenticatable
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
+Class Cliente extends Authenticatable{
 
-use Illuminate\Database\Eloquent\Model;
+    use HasApiTokens;
 
-Class cliente extends Model
-{
     protected $table = 'tbl_cliente';
     protected $primaryKey = 'id_cliente';
     public $timestamps = true;
@@ -21,6 +24,29 @@ Class cliente extends Model
         'foto_cliente',
         'status_cliente',
     ];
+
+    protected $hidden = [
+        'senha_cliente',
+    ];
+
+    // O Casts() determina que a senha_cliente será transformada em hash
+    protected function casts(): array {
+
+        return [
+            'senha_cliente' => 'hashed',
+        ];
+
+    }
+
+    // getAuthPasswordName retorna o nome do campo para identificar a senha
+    public function getAuthPasswordName(): string {
+        return 'senha_cliente';
+    }
+
+    // getAuthPassword retorna a senha para autenticação
+    public function getAuthPassword(): string {
+        return $this->senha_cliente;
+    }
 
     //Relacionamento onde um CLIENTE pertence a muitas avaliações(depoimentos)
     //hasMany (tem muitos)
